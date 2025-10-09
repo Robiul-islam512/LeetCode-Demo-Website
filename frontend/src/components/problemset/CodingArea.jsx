@@ -1,19 +1,16 @@
 import CoustomDropDownBox from "./CoustomDropDownBox.jsx";
-import {Link, NavLink,useParams} from "react-router-dom";
+import {NavLink, useLoaderData, useParams} from "react-router-dom";
 import {useState} from "react";
 
-import {testallProblems} from "./InputOutput.jsx";
 
 function CodingArea() {
-    const {title} = useParams();
-    const problemTitle = title.replace(/-/g," ");
+    const problemInfo = useLoaderData();
     const [isActive, setActive] = useState(true);
     const hasRunCode = false;
     const [isCaseOneActive,setCaseOneIsActive] = useState(true);
     const [isCaseTwoActive,setCaseTwoIsActive] = useState(false);
     const [isCaseThreeActive,setCaseThreeIsActive] = useState(false);
-    const problemExamples = testallProblems.get(problemTitle)[0].examples;
-
+    const problemExamples =  problemInfo.problemExamples;
 
     function testCases(example) {
 

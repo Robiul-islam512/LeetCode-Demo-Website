@@ -1,34 +1,25 @@
-import {useParams} from "react-router-dom";
-// import {problemsDescription, testallProblems} from "./InputOutput.jsx";
-// import {problemSetsOne} from "./AllProblems.jsx";
-// import {allProblems} from './InputOutput.jsx'
-import {testallProblems} from "./InputOutput.jsx";
+import {useParams,useLoaderData} from "react-router-dom";
 
 function ProblemsDescriptionArea() {
-
+    const problemInfo = useLoaderData();
     const {title} = useParams();
-    const problemTitle = title.replace(/-/g," ");
+    const decodeTitle = decodeURIComponent(title).toLowerCase();
 
-    const problemDifficulty = testallProblems.get(problemTitle)[0].difficulty;
-    const problemKeys = Array.from(testallProblems.keys());
-    const ind = problemKeys.indexOf(problemTitle);
 
-    // const location = useLocation();
-    // const{index,difficulty} = location.state || {};
+    if(!problemInfo)return <p>Loading...</p>;
+    const problemDifficulty = problemInfo.problemDifficulty;
+
     const capitalizeTitle = (title)=>{
         return title
             .split(" ")
             .map(word=>word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
     }
 
-    // console.log(testallProblems.get(problemTitle)[0].problemStatement);
-    const problemStatement = testallProblems.get(problemTitle)[0].problemStatement;
-    const problemConstraints = testallProblems.get(problemTitle)[0].constraints;
-    const problemWarning = testallProblems.get(problemTitle)[0].warning;
+    const problemStatement = problemInfo.problemStatement;
+    const problemConstraints = problemInfo.problemConstraints;
+    const problemWarning = problemInfo.problemWarning;
+    const problemExamples =  problemInfo.problemExamples;
 
-    const problemExamples = testallProblems.get(problemTitle)[0].examples;
-
-    console.log(problemExamples);
     const lines = [];
     let line = [];
 
@@ -43,9 +34,10 @@ function ProblemsDescriptionArea() {
         })
 
     return (
+
         <>
 
-            <div className="flex flex-row mx-auto text-white overflow-auto h-[100vh] ">
+            <div className="flex flex-row mx-auto text-white overflow-auto h-[100vh]">
                 <div className=" w-[99%] rounded-lg text-white">
                     <div className="flex flex-row bg-neutral-600 h-8 rounded-lg ">
                         <button className="px-2 mx-auto cursor-pointer hover:bg-neutral-500 rounded-lg transition-colors">Description</button>
@@ -55,7 +47,7 @@ function ProblemsDescriptionArea() {
                     </div>
                     <div className="flex flex-col mx-3">
                         <div className="pt-2 px-2">
-                            <h1 className="text-2xl md:text-3xl font-bold text-white">{`${ind+1}. ${capitalizeTitle(problemTitle)}`}</h1>
+                            <h1 className="text-2xl md:text-3xl font-bold text-white">{`${capitalizeTitle(decodeTitle)}`}</h1>
                         </div>
 
                         <div className="mt-5 mb-5">
